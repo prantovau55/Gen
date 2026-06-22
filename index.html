@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./iconapp.png" />
+
+    <title>- Namso Gen -</title>
+    <!-- Bootstrap 5 & FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <style>
+      :root {
+        --bg-main: #0a0b10;
+        --bg-card: rgba(18, 20, 29, 0.75);
+        --accent-neon: #8b5cf6; 
+        --accent-cyan: #06b6d4; 
+        --text-color: #e2e8f0;
+        --border-color: rgba(139, 92, 246, 0.25);
+      }
+
+      body {
+        font-family: "JetBrains Mono", monospace;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: var(--bg-main);
+        background-image: 
+          radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+          radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+        color: var(--text-color);
+        overflow-x: hidden;
+      }
+
+      /* Container diperlebar maksimal ke 1350px agar box hasil bisa super luas */
+      .generator-container {
+        padding: 2.5rem;
+        border-radius: 20px;
+        background: var(--bg-card);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border-color);
+        box-shadow: 0 0 30px rgba(139, 92, 246, 0.1);
+        position: relative;
+        max-width: 1350px;
+        width: 95%;
+        margin: 2rem auto;
+      }
+
+      .generator-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 40px;
+        width: 120px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent-neon), var(--accent-cyan));
+      }
+
+      h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        background: linear-gradient(45deg, var(--accent-cyan), var(--accent-neon));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+      }
+
+      .form-label {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 1.5px;
+        color: var(--accent-cyan);
+        margin-bottom: 0.5rem;
+      }
+
+      .form-control, .form-select {
+        background-color: rgba(10, 11, 16, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        padding: 0.7rem 1rem;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus, .form-select:focus {
+        background-color: rgba(10, 11, 16, 0.9);
+        box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+        border-color: var(--accent-neon);
+        color: #ffffff;
+      }
+
+      .form-control::placeholder {
+        color: #4b5563;
+      }
+
+      .form-select option {
+        background-color: #0a0b10;
+        color: #ffffff;
+      }
+
+      .form-select {
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-size: 16px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent-neon) 0%, #6d28d9 100%);
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 600;
+        letter-spacing: 1px;
+        width: 100%;
+        text-transform: uppercase;
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #a78bfa 0%, var(--accent-neon) 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+      }
+
+      /* ─── KOTAK OUTPUT DI-BOOM JADI BESAR LALU SINI ─── */
+      textarea#output {
+        font-size: 1rem;
+        border-radius: 12px;
+        letter-spacing: 1px;
+        line-height: 1.8;
+        border: 1px solid rgba(6, 182, 212, 0.2.5);
+        background-color: rgba(4, 4, 6, 0.9);
+        padding: 1.5rem;
+        height: 100%;
+        min-height: 550px; /* Sangat tinggi di layar HP maupun PC */
+      }
+      
+      textarea#output:focus {
+        border-color: var(--accent-cyan);
+        box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+      }
+
+      .copy-btn {
+        position: absolute;
+        top: 41px;
+        right: 15px;
+        cursor: pointer;
+        font-size: 1rem;
+        background: rgba(6, 182, 212, 0.1);
+        color: var(--accent-cyan);
+        padding: 8px 12px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        z-index: 10;
+      }
+
+      .copy-btn:hover {
+        background: var(--accent-cyan);
+        color: #000000;
+        box-shadow: 0 0 10px var(--accent-cyan);
+      }
+
+      footer {
+        margin-top: auto;
+        padding: 2rem 0 1rem 0;
+        opacity: 0.4;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+      }
+
+      /* Responsive Layout */
+      @media (min-width: 992px) {
+        .generator-container {
+          display: flex;
+          align-items: stretch;
+          gap: 3.5rem;
+        }
+        /* Kolom input kiri proporsinya tetap pas */
+        .form-section {
+          flex: 0.9; 
+        }
+        /* Kolom hasil kanan dibuat super jumbo mendominasi layar */
+        .result-section {
+          flex: 2.1; /* Jauh lebih lebar dibanding form input */
+        }
+        .result-section .mb-3, 
+        .result-section .position-relative {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="container generator-container">
+      <!-- Form Section -->
+      <div class="form-section d-flex flex-column justify-content-between">
+        <div>
+          <h1 class="text-center mb-4">// NAMSO GEN v4.0</h1>
+          <form>
+            <div class="mb-3">
+              <label for="bin" class="form-label">BIN NUMBER</label>
+              <input
+                type="text"
+                class="form-control"
+                id="bin"
+                placeholder="37513874xx0591x"
+              />
+            </div>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label for="month" class="form-label">MONTH</label>
+                <select class="form-select" id="month">
+                  <option value="Random">Random</option>
+                  <option value="01">01</option>
+                  <option value="02">02</option>
+                  <option value="03">03</option>
+                  <option value="04">04</option>
+                  <option value="05">05</option>
+                  <option value="06">06</option>
+                  <option value="07">07</option>
+                  <option value="08">08</option>
+                  <option value="09">09</option>
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12">12</option>
+                </select>
+              </div>
+              <div class="col-6 mb-3">
+                <label for="year" class="form-label">YEAR</label>
+                <select class="form-select" id="year">
+                  <option value="Random">Random</option>
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                  <option value="2030">2030</option>
+                  <option value="2031">2031</option>
+                  <option value="2032">2032</option>
+                  <option value="2033">2033</option>
+                  <option value="2034">2034</option>
+                  <option value="2035">2035</option>
+                  <option value="2036">2036</option>
+                  <option value="2037">2037</option>
+                  <option value="2038">2038</option>
+                  <option value="2039">2039</option>
+                  <option value="2040">2040</option>
+                </select>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-6 mb-3">
+                <label for="ccv" class="form-label">CCV</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="ccv"
+                  placeholder="Random"
+                />
+              </div>
+              <div class="col-6 mb-3">
+                <label for="count" class="form-label">QUANTITY</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="count"
+                  placeholder="20"
+                />
+              </div>
+            </div>
+          </form>
+        </div>
+        <button type="button" class="btn btn-primary mt-3" onclick="generate()">
+          Execute Generate
+        </button>
+      </div>
+
+      <!-- Result Section JUMBO -->
+      <div class="result-section mt-4 mt-lg-0">
+        <div class="position-relative">
+          <label for="output" class="form-label">OUTPUT RESULT</label>
+          <i class="fa-solid fa-copy copy-btn" onclick="copyToClipboard()"></i>
+          <textarea
+            class="form-control"
+            id="output"
+            readonly
+            placeholder="// System ready... Awaiting generation execution."
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p class="text-center"><i>[ FOR EDUCATIONAL PURPOSES ONLY ]</i></p>
+    </footer>
+
+    <script src="https://unpkg.com/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
